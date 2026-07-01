@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-sibfly"
+version = "0.1.0"
+description = "An integration package connecting SibFly (measured ground motion per US address, from NASA InSAR) and LangChain"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "SibFly", email = "support@sibfly.com" }]
+keywords = [
+    "langchain",
+    "sibfly",
+    "insar",
+    "ground-motion",
+    "subsidence",
+    "geospatial",
+    "nasa",
+    "agents",
+    "tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "langchain-core>=0.3,<0.4",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://sibfly.com"
+Repository = "https://github.com/james-sib/langchain-sibfly"
+"Source Code" = "https://github.com/james-sib/langchain-sibfly/tree/master/langchain_sibfly"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools]
+packages = ["langchain_sibfly"]
+
+[tool.setuptools.package-data]
+langchain_sibfly = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
